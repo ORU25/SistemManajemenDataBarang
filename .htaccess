@@ -1,0 +1,26 @@
+# Disable directory browsing
+Options -Indexes
+
+# Set default file
+DirectoryIndex index.php
+
+# Enable error reporting (untuk development)
+# Uncomment baris di bawah untuk production
+# php_flag display_errors off
+# php_flag display_startup_errors off
+
+# Protect config files
+<FilesMatch "^(config\.php|functions\.php)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# UTF-8 encoding
+AddDefaultCharset UTF-8
